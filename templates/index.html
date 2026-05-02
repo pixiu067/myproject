@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>描述增强图像识别系统</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+    <main class="page-shell">
+        <section class="hero-panel">
+            <p class="eyebrow">CLIP × DeepSeek</p>
+            <h1>描述增强图像识别系统</h1>
+            <p class="hero-copy">上传一张图片，输入候选类别，系统会同时执行普通 CLIP 识别和 DeepSeek 描述增强识别，并展示两种方法的分类结果对比。</p>
+        </section>
+
+        <section class="workspace-card">
+            <form action="/predict" method="post" enctype="multipart/form-data" class="upload-form">
+                <label class="field-label">上传图片</label>
+                <input type="file" name="image" accept="image/*" required />
+
+                <label class="field-label">候选类别（每行一个）</label>
+                <textarea name="labels" rows="8" placeholder="例如：&#10;tiger&#10;sunflower&#10;laptop">{{ labels }}</textarea>
+
+                <button type="submit">开始对比识别</button>
+            </form>
+
+            <section class="result-panel">
+                <h2>分类结果对比</h2>
+                {% if error %}
+                    <div class="error-box">{{ error }}</div>
+                {% elif baseline_predictions and enhanced_predictions %}
+                    {% if deepseek_status %}
+                        <div class="status-box {% if deepseek_status.description_success %}status-success{% elif deepseek_status.used_cache %}status-cache{% else %}status-warning{% endif %}">
+                            <strong>DeepSeek 调用状态：</strong>{{ deepseek_status.message }}
+                            <div class="status-detail">
+                                属性生成: {{ '成功' if deepseek_status.attribute_success else '失败/未调用' }}；
+                                描述生成: {{ '成功' if deepseek_status.description_success else '失败/未调用' }}；
+                                使用缓存: {{ '是' if deepseek_status.used_cache else '否' }}；
+                                使用兜底: {{ '是' if deepseek_status.used_fallback else '否' }}
+                            </div>
+                        </div>
+                    {% endif %}
+                    <div class="comparison-grid">
+                        <article class="comparison-card">
+                            <div class="method-head">
+                                <h3>普通 CLIP 识别</h3>
+                                <p>仅使用类别名称构造简单提示词。</p>
+                            </div>
+                            <ul class="prediction-list">
+                                {% for item in baseline_predictions %}
+                                    <li>
+                                        <div class="prediction-head">
+                                            <strong>{{ item.label }}</strong>
+                                            <span>{{ item.score }}</span>
+                                        </div>
+                                        <details>
+                                            <summary>查看普通提示词</summary>
+                                            <ul class="prompt-list">
+                                                {% for prompt in item.prompts %}
+                                                    <li>{{ prompt }}</li>
+                                                {% endfor %}
+                                            </ul>
+                                        </details>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        </article>
+
+                        <article class="comparison-card enhanced-card">
+                            <div class="method-head">
+                                <h3>DeepSeek 描述增强识别</h3>
+                                <p>使用多角度自然语言描述增强类别语义。</p>
+                            </div>
+                            <ul class="prediction-list">
+                                {% for item in enhanced_predictions %}
+                                    <li>
+                                        <div class="prediction-head">
+                                            <strong>{{ item.label }}</strong>
+                                            <span>{{ item.score }}</span>
+                                        </div>
+                                        <details>
+                                            <summary>查看增强描述</summary>
+                                            <ul class="prompt-list">
+                                                {% for prompt in item.prompts %}
+                                                    <li>{{ prompt }}</li>
+                                                {% endfor %}
+                                            </ul>
+                                        </details>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        </article>
+                    </div>
+                {% else %}
+                    <p class="placeholder">这里会并排显示普通 CLIP 识别与 DeepSeek 描述增强识别的 Top-K 结果。</p>
+                {% endif %}
+            </section>
+        </section>
+    </main>
+</body>
+</html>

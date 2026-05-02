@@ -1,0 +1,217 @@
+:root {
+    --bg: #0b1020;
+    --panel: rgba(10, 17, 38, 0.78);
+    --line: rgba(138, 180, 255, 0.25);
+    --text: #eff6ff;
+    --muted: #9fb4d1;
+    --accent: #78f2c9;
+    --accent-2: #7aa2ff;
+    --danger: #ff8ea1;
+    --shadow: 0 24px 80px rgba(0, 0, 0, 0.38);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(circle at top left, rgba(122, 162, 255, 0.28), transparent 32%),
+        radial-gradient(circle at bottom right, rgba(120, 242, 201, 0.18), transparent 28%),
+        linear-gradient(135deg, #050816, #0f172f 45%, #09111f 100%);
+}
+
+.page-shell {
+    width: min(1120px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 48px 0 64px;
+}
+
+.hero-panel {
+    margin-bottom: 24px;
+}
+
+.eyebrow {
+    margin: 0 0 12px;
+    color: var(--accent);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-size: 13px;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(34px, 5vw, 56px);
+}
+
+.hero-copy {
+    max-width: 780px;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.workspace-card {
+    display: grid;
+    grid-template-columns: 0.85fr 1.35fr;
+    gap: 24px;
+}
+
+.upload-form,
+.result-panel {
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: var(--panel);
+    backdrop-filter: blur(18px);
+    box-shadow: var(--shadow);
+}
+
+h2,
+h3 {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 16px;
+}
+
+h3 {
+    margin-top: 0;
+    color: var(--text);
+}
+
+input[type="file"],
+textarea {
+    width: 100%;
+    margin-bottom: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    padding: 14px 16px;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 200px;
+}
+
+button {
+    width: 100%;
+    border: none;
+    border-radius: 16px;
+    padding: 15px 18px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #07111d;
+    background: linear-gradient(90deg, var(--accent), #b8ffea);
+    cursor: pointer;
+}
+
+button:hover {
+    transform: translateY(-1px);
+}
+
+.prediction-list,
+.prompt-list {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.comparison-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.comparison-card {
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.035);
+}
+
+.enhanced-card {
+    border-color: rgba(120, 242, 201, 0.35);
+    background: rgba(120, 242, 201, 0.055);
+}
+
+.method-head p {
+    margin: -4px 0 16px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.prediction-list li {
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.prediction-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.placeholder {
+    color: var(--muted);
+}
+
+.error-box {
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: rgba(255, 142, 161, 0.12);
+    color: var(--danger);
+}
+
+.status-box {
+    margin-bottom: 16px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    line-height: 1.7;
+}
+
+.status-success {
+    background: rgba(120, 242, 201, 0.12);
+    color: var(--accent);
+}
+
+.status-cache {
+    background: rgba(122, 162, 255, 0.12);
+    color: var(--accent-2);
+}
+
+.status-warning {
+    background: rgba(255, 142, 161, 0.12);
+    color: var(--danger);
+}
+
+.status-detail {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+summary {
+    cursor: pointer;
+    color: var(--accent-2);
+    margin-top: 10px;
+}
+
+@media (max-width: 1080px) {
+    .comparison-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 860px) {
+    .workspace-card {
+        grid-template-columns: 1fr;
+    }
+}
